@@ -1,0 +1,463 @@
+---
+import '../styles/global.css';
+
+const title = '卓 TAKU 蔵前｜ひとりで集中して、みんなで食べる。コワーキング＆レンタルオフィス';
+const description = '蔵前の築50年の倉庫を直してつくった、コワーキングとレンタルオフィス。鍵付きの個室と、長さ7.2mの大きな卓がある食卓ラウンジ。都営浅草線 蔵前駅から徒歩3分。';
+const ogImage = new URL('/images/hero.jpg', Astro.site).href;
+
+const nav = [
+  ['#concept', 'CONCEPT'], ['#space', 'SPACE'], ['#table', 'TABLE'], ['#plan', 'PLAN'],
+  ['#gallery', 'GALLERY'], ['#access', 'ACCESS'], ['#faq', 'FAQ'], ['#recruit', 'RECRUIT'], ['#viewing', 'CONTACT'],
+];
+
+const timeline = [
+  { time: '9:00', title: '個室で集中', text: '朝いちばんは、静かな個室で。メールを片づけて、今日の仕事に取りかかります。', img: 'table-0900.jpg', alt: '朝の光が入る窓辺の机' },
+  { time: '12:30', title: '昼の卓', text: 'お昼は3階に集まって、みんなで。持ち寄ったおかずを分け合う日もあります。', img: 'table-1230.jpg', alt: '卓を囲んで麺を取り分ける' },
+  { time: '15:00', title: 'ブースで打ち合わせ', text: '来客や会議は、話せるブースで。オンライン会議にも使えます。', img: 'table-1500.jpg', alt: '木の机でノートパソコンを開く' },
+  { time: '19:00', title: '月に一度の夕食会', text: 'メンバー同士で、ひとつの鍋を。仕事の話も、そうでない話も。', img: 'table-1900.jpg', alt: '夕食会のテーブル' },
+];
+
+const plans = [
+  { name: '個室オフィス', note: '1〜4名／鍵付き・家具付き・法人登記可', unit: '月額', price: '68,000', suffix: '円〜' },
+  { name: 'コワーキング', note: '自由席／24時間', unit: '月額', price: '22,000', suffix: '円〜' },
+  { name: 'ドロップイン', note: '1日だけの利用／予約なしでOK', unit: '1日', price: '2,000', suffix: '円' },
+];
+
+const voices = [
+  { title: '夕食会で、一緒に仕事をする<br />仲間に出会えました。', text: '3人の会社なので、個室の広さがちょうどいいです。月に一度の夕食会でとなりに座ったエンジニアに、今は新しいサービスの開発をお願いしています。', name: 'Kさん', role: 'スタートアップ代表／30代', tags: ['個室オフィス・3名', '先行利用'], img: 'voice-2.jpg', alt: '眼鏡をかけてほほえむ男性' },
+  { title: '午前と午後で、<br />気持ちを切り替えられます。', text: '午前は個室にこもって原稿を書き、午後はラウンジで打ち合わせ。場所を変えるだけで、頭も切り替わります。帰りに隅田川沿いを歩くのも、いい気分転換です。', name: 'Tさん', role: 'ライター／50代', tags: ['個室オフィス・1名', '先行利用'], img: 'voice-3.jpg', alt: '笑顔の男性' },
+];
+const quote = (w: number) => `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="#6B4A34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>`;
+
+const gallery = [
+  ['gallery-beams.jpg', '倉庫の木の梁が見える天井'],
+  ['gallery-window-seat.jpg', '窓辺の席で作業する男性'],
+  ['gallery-coffee.jpg', '湯気の立つハンドドリップコーヒー'],
+  ['gallery-plants.jpg', '窓辺に並ぶ鉢植え'],
+  ['gallery-bench.jpg', '植物に囲まれた窓ぎわのベンチ'],
+  ['gallery-shelf.jpg', '植物と雑貨が並ぶ木の棚'],
+  ['gallery-desks.jpg', '窓のそばに並ぶ机と椅子'],
+  ['gallery-room.jpg', '棚と植物のある個室'],
+];
+
+const faqs = [
+  { q: '内覧だけでも大丈夫ですか？', a: 'はい。30分ほどで館内をご案内します。その場で契約をすすめることはありません。', open: true },
+  { q: '食卓ラウンジは会員以外も使えますか？', a: 'ドロップインでご利用の方も、その日のあいだは食卓ラウンジを使えます。' },
+  { q: '法人登記や郵便物の受け取りはできますか？', a: '個室オフィスのプランで、法人登記と郵便物の受け取りができます。' },
+  { q: '夕食会への参加は自由ですか？', a: '参加は自由です。前日までに受付で申し込んでください。' },
+];
+
+const icon = (paths: string, size = 22) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+const included = [
+  { label: 'Wi-Fi・電源', icon: icon('<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>') },
+  { label: '24時間の利用', icon: icon('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>') },
+  { label: '食卓ラウンジ', icon: icon('<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>') },
+  { label: 'コーヒー・お茶', icon: icon('<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>') },
+  { label: '複合機', icon: icon('<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>') },
+  { label: '会議ブース（予約制）', icon: icon('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>') },
+];
+
+const slots = ['1/8（金）11:00', '1/8（金）12:30', '1/9（土）10:00', '1/9（土）15:00', '1/11（月）12:30', 'ほかの日時'];
+
+const arrow = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 4 4-4 4"></path></svg>';
+const calendar = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg>';
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>
+    // 動きを減らす設定でなければ、出現アニメーションを有効にする
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+  </script>
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#98a79c" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- スマホ用ヘッダー -->
+<header class="sp-bar">
+  <a class="sp-bar__logo" href="#top" aria-label="卓 TAKU トップへ"><img src="/images/logo.png" alt="Taku COWORKING &amp; OFFICE" width="341" height="308" /></a>
+  <button class="sp-bar__btn" type="button" aria-expanded="false" aria-controls="sp-menu" aria-label="メニューを開く">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+  </button>
+</header>
+<nav class="sp-menu" id="sp-menu" aria-label="メニュー">
+  {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+</nav>
+
+<!-- PC用 左メニュー -->
+<aside class="side">
+  <a class="side__logo" href="#top" aria-label="卓 TAKU トップへ">
+    <img src="/images/logo.png" alt="Taku COWORKING &amp; OFFICE" width="341" height="308" />
+  </a>
+  <nav class="side__nav" aria-label="メインメニュー">
+    {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+  </nav>
+  <div class="side__hours">
+    <p><span class="en">OPEN</span><b>24H<span style="font-family:var(--ja);font-size:11px;font-weight:400">（会員）</span></b></p>
+    <p><span class="en">VIEWING</span><b>10:00 – 19:00</b></p>
+  </div>
+  <a class="side__cta shine" href="#viewing"><b>VIEWING</b><span>内覧を予約する</span></a>
+</aside>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__frame">
+      <div class="hero__slides">
+        <img class="hero__slide is-active" src="/images/hero.jpg" alt="窓の光が入る長い木の卓" width="1600" height="1068" fetchpriority="high" />
+        <img class="hero__slide" src="/images/hero-2.jpg" alt="木の格子窓のそばで、テーブルを囲んで話す人たち" width="2000" height="1334" loading="lazy" />
+        <img class="hero__slide" src="/images/hero-3.jpg" alt="大きな窓の前に机と椅子が並ぶ部屋" width="2000" height="1334" loading="lazy" />
+      </div>
+      <div class="hero__copy">
+        <h1>ひとりで集中して、<br />みんなで食べる。</h1>
+        <p>蔵前のコワーキング＆レンタルオフィス<br />2027年春オープン／都営浅草線 蔵前駅から徒歩3分</p>
+      </div>
+    </div>
+    <p class="hero__side" aria-hidden="true">COWORKING &amp; OFFICE in KURAMAE</p>
+  </section>
+
+  <!-- Concept -->
+  <section id="concept" class="concept">
+    <div class="concept__grid grid12">
+      <img class="concept__photo1" src="/images/concept-work.jpg" alt="共有デスクでノートパソコンに向かう女性" width="1200" height="675" loading="lazy" />
+      <div class="concept__text">
+        <h2>机でもあり、<br />食卓でもある。</h2>
+        <div class="concept__body">
+          <p>卓（たく）は、蔵前の築50年の倉庫を直してつくった、<br />コワーキングとレンタルオフィスの場所です。</p>
+          <p>午前中は、鍵のかかる個室で自分の仕事に集中する。<br />お昼になったら、3階の長い卓に集まって、ごはんを食べる。</p>
+          <p>となりに座った人と、少しだけ話す。<br />そんな毎日から、仕事の相談相手や、<br />次の仕事が生まれていけばいいなと思っています。</p>
+        </div>
+        <div><a class="pill" href="#space">卓 TAKU について<Fragment set:html={arrow} /></a></div>
+        <img class="ill flip concept__ill" src="/images/ill-laptop-man.png" alt="" width="549" height="700" loading="lazy" />
+      </div>
+      <img class="concept__photo2" src="/images/concept-dishes.jpg" alt="大皿の料理をみんなで取り分ける" width="1200" height="843" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- Space -->
+  <section id="space" class="panel space">
+    <div>
+      <h2 class="sec-title">SPACE</h2>
+      <p class="sec-lead">集中する場所と、集まる場所。<br class="sp-br" />3つの使い方があります。</p>
+    </div>
+    <div class="grid12">
+      <img class="space__room-img" src="/images/space-room.jpg" alt="窓のある個室" width="1200" height="828" loading="lazy" />
+      <div class="space__item space__room">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6B4A34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"></path><path d="M2 21h20"></path><path d="M9 12h.01"></path></svg>
+        <h3>個室オフィス</h3>
+        <p>1人用から4人用まで、鍵付きの個室が全24室。家具付きで、契約した日から仕事を始められます。法人登記もできます。</p>
+        <ul class="space__list"><li>鍵付き・家具付き</li><li>Wi-Fi・電源・エアコン完備</li><li>法人登記と郵便物の受け取り</li></ul>
+        <p class="meta">1–4 PERSONS ／ 24 ROOMS</p>
+      </div>
+      <div class="space__item space__cowork">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6B4A34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6H8"></path></svg>
+        <h3>コワーキング</h3>
+        <p>窓ぎわのカウンターと、話せるブース。24時間、好きな席で働けます。1日だけのドロップイン利用もできます。</p>
+        <ul class="space__list"><li>窓ぎわのカウンター席</li><li>電話やオンライン会議ができるブース</li><li>1日だけのドロップイン</li></ul>
+        <p class="meta">OPEN 24H ／ DROP-IN OK</p>
+      </div>
+      <img class="space__cowork-img" src="/images/space-coworking.jpg" alt="窓ぎわの木の机と植物" width="1200" height="800" loading="lazy" />
+      <img class="space__lounge-img" src="/images/space-lounge.jpg" alt="卓を囲んで食事をする友人たち" width="1200" height="777" loading="lazy" />
+      <div class="space__item space__lounge">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6B4A34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"></path><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0zm0 0 7 7"></path><path d="m2.1 21.8 6.4-6.3"></path><path d="m19 5-7 7"></path></svg>
+        <h3>食卓ラウンジ</h3>
+        <p>3階にある、長さ7.2mの大きな卓とキッチン。お昼を持ち寄ったり、月に一度の夕食会を開いたりする場所です。</p>
+        <ul class="space__list"><li>12人が座れる長さ7.2mの卓</li><li>キッチン・冷蔵庫・電子レンジ</li><li>月に一度のメンバー夕食会</li></ul>
+        <p class="meta">TABLE 7.2M ／ SHARED KITCHEN</p>
+      </div>
+    </div>
+    <div><a class="pill" href="#plan">料金プランを見る<Fragment set:html={arrow} /></a></div>
+  </section>
+
+  <!-- Table -->
+  <section id="table" class="table">
+    <div class="table__head">
+      <div>
+        <h2 class="sec-title">TABLE</h2>
+        <p class="sec-lead">卓の一日は、<br class="sp-br" />こんなふうに流れていきます。</p>
+        <p class="table__intro">集中する時間と、人と話す時間。どちらかに決めなくていいように、<br />卓では一日の中に、ふたつの時間を用意しています。</p>
+      </div>
+      <img class="ill table__ill" src="/images/ill-dining.png" alt="" width="398" height="196" loading="lazy" />
+    </div>
+    <ol class="table__list">
+      {timeline.map((t) => (
+        <li>
+          <img src={`/images/${t.img}`} alt={t.alt} loading="lazy" />
+          <p class="table__time"><time>{t.time}</time></p>
+          <p><b>{t.title}</b><br />{t.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- River band -->
+  <section class="band bleed" aria-label="隅田川">
+    <img src="/images/sumida-river.jpg" alt="隅田川沿いの遊歩道と鉄橋" width="2000" height="1333" loading="lazy" style="object-position:50% 60%" />
+    <div class="band__cap">
+      <p class="en">SUMIDA RIVER</p>
+      <p>卓から隅田川までは、歩いて5分。<br />お昼のあとに、川沿いをひと回り。</p>
+    </div>
+  </section>
+
+  <!-- Plan -->
+  <section id="plan" class="panel plan grid12">
+    <div class="plan__head">
+      <h2 class="sec-title">PLAN</h2>
+      <p>どのプランでも、24時間の利用と<br />食卓ラウンジの利用がついています。</p>
+      <img class="ill flip" src="/images/ill-reading.png" alt="" width="545" height="700" loading="lazy" />
+    </div>
+    <div class="plan__list">
+      {plans.map((p) => (
+        <div class="plan__row">
+          <div><h3>{p.name}</h3><small>{p.note}</small></div>
+          <p class="plan__price">{p.unit}<b>{p.price}</b>{p.suffix}</p>
+        </div>
+      ))}
+    </div>
+    <div class="plan__included">
+      <h3>すべてのプランについているもの</h3>
+      <ul>
+        {included.map((x) => <li><Fragment set:html={x.icon} />{x.label}</li>)}
+      </ul>
+      <p class="plan__note">※料金は税込です（ポートフォリオ用の仮の金額）。個室の広さと料金は、内覧のときにご案内します。</p>
+    </div>
+  </section>
+
+  <!-- Voice -->
+  <section class="voice" aria-labelledby="voice-title">
+    <div class="voice__top grid12">
+      <div class="voice__head">
+        <h2 class="sec-title" id="voice-title">VOICE</h2>
+        <p class="sec-lead">卓で、となりに座った人たち。</p>
+        <p class="voice__intro">先行オープンしている2階を使っている<br />メンバーに、卓での働き方を聞きました。</p>
+        <img class="ill" src="/images/ill-talking.png" alt="" width="700" height="543" loading="lazy" />
+      </div>
+      <figure class="voice__main">
+        <img class="voice__photo" src="/images/voice-1.jpg" alt="笑顔でスマートフォンを見る女性" width="400" height="400" loading="lazy" />
+        <div class="voice__body">
+          <Fragment set:html={quote(28)} />
+          <p class="voice__title">お昼に「最近どう？」と<br />聞ける人ができました。</p>
+          <blockquote>家で仕事をしていたころは、一日だれとも話さない日もありました。卓では、お昼になると自然と3階に人が集まってきます。仕事の相談も、ちょっとした雑談もできる人がいるのが、いちばんうれしい変化です。</blockquote>
+          <figcaption class="voice__who voice__who--main"><img class="voice__who-img" src="/images/voice-1.jpg" alt="" width="400" height="400" loading="lazy" /><div><p><b>Mさん</b>グラフィックデザイナー／30代</p><ul class="tags"><li>コワーキング</li><li>先行利用</li></ul></div></figcaption>
+        </div>
+      </figure>
+    </div>
+    <div class="voice__pair grid12">
+      {voices.map((v) => (
+        <figure class="voice__sub">
+          <Fragment set:html={quote(24)} />
+          <p class="voice__title" set:html={v.title} />
+          <blockquote>{v.text}</blockquote>
+          <figcaption class="voice__who voice__who--photo">
+            <img src={`/images/${v.img}`} alt={v.alt} width="400" height="400" loading="lazy" />
+            <div><p><b>{v.name}</b>{v.role}</p><ul class="tags">{v.tags.map((t) => <li>{t}</li>)}</ul></div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="panel gallery">
+    <div class="gallery__head">
+      <div>
+        <h2 class="sec-title">GALLERY</h2>
+        <p class="sec-lead sec-lead--light">梁の残る倉庫、窓ぎわの光、淹れたてのコーヒー。卓のある風景です。</p>
+      </div>
+      <a class="pill" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagramで見る<Fragment set:html={arrow} /></a>
+    </div>
+    <div class="gallery__grid">
+      {gallery.map(([src, alt], i) => <img class={`g${i + 1}`} src={`/images/${src}`} alt={alt} loading="lazy" />)}
+    </div>
+  </section>
+
+  <!-- Recruit -->
+  <section id="recruit" class="recruit">
+    <div class="recruit__band bleed">
+      <img class="recruit__photo" src="/images/recruit-staff.jpg" alt="カウンターでコーヒーを淹れるスタッフ" width="1333" height="2000" loading="lazy" />
+      <div class="recruit__cap">
+        <h2 class="sec-title">RECRUIT</h2>
+        <p>卓をいっしょに育てる人を<br />探しています。</p>
+      </div>
+    </div>
+    <div class="recruit__body grid12">
+      <div class="recruit__text">
+        <p>2027年春のオープンに向けて、スタッフを募集します。<br />働く人と食べる人、どちらの時間も大切にできる方を待っています。</p>
+        <div>
+          <div class="job"><h3><Fragment set:html={icon('<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>', 24)} /><span>コミュニティマネージャー<small>正社員</small></span></h3><p>受付、内覧の案内、メンバー同士をつなぐイベントの企画</p></div>
+          <div class="job"><h3><Fragment set:html={icon('<path d="M10 11v5"/><path d="M14 11v5"/><path d="M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 16h12"/>', 24)} /><span>食卓ラウンジのキッチンスタッフ<small>アルバイト／週2日から</small></span></h3><p>お昼のごはんと、月に一度の夕食会の仕込み</p></div>
+        </div>
+        <div><a class="pill" href="#viewing">募集要項を見る<Fragment set:html={arrow} /></a></div>
+      </div>
+      <img class="recruit__img" src="/images/recruit-kitchen.jpg" alt="キッチンで野菜を切る手元" width="1000" height="667" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- Access + FAQ -->
+  <div class="access__photo bleed">
+    <img src="/images/access-street.jpg" alt="自転車がとまる下町の通りの店先" width="2000" height="1333" loading="lazy" />
+  </div>
+  <section id="access" class="panel access grid12">
+    <div class="access__info">
+      <h2 class="sec-title">ACCESS</h2>
+      <address>東京都台東区蔵前（住所は仮）<br />都営浅草線「蔵前」駅 A1出口から徒歩3分<br />都営大江戸線「蔵前」駅から徒歩6分</address>
+      <div>
+        <a class="pill" href="https://maps.google.com/?q=蔵前駅" target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>地図アプリで開く
+        </a>
+      </div>
+      <div class="access__scene" aria-hidden="true">
+        <img class="access__path" src="/images/ill-path.png" alt="" width="1400" height="136" loading="lazy" />
+        <img class="ill" src="/images/ill-bike.png" alt="" width="464" height="700" loading="lazy" />
+      </div>
+    </div>
+    <div id="faq" class="faq">
+      <h2>FAQ</h2>
+      {faqs.map((f) => (
+        <details open={f.open}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- Viewing -->
+  <section id="viewing" class="viewing grid12">
+    <div class="viewing__text">
+      <p class="en">VIEWING</p>
+      <h2>まずは、<br class="sp-br" />卓を<br class="pc-br" /><span class="nowrap">見に来てください。</span></h2>
+      <p>内覧は毎日10:00〜19:00、30分ほどです。<br />お昼の時間に来ると、食卓ラウンジの様子も見られます。</p>
+    </div>
+    <div class="viewing__form">
+      <fieldset>
+        <legend>空いている日時（例）</legend>
+        <div class="slots">
+          {slots.map((s, i) => <button class="slot" type="button" aria-pressed={i === 1 ? 'true' : 'false'}>{s}</button>)}
+        </div>
+      </fieldset>
+      <a class="viewing__submit shine" href="#viewing" data-submit><Fragment set:html={calendar} />この日時で内覧を予約する</a>
+      <p class="viewing__note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2027 卓 TAKU（ポートフォリオ用の架空のサイトです）</p>
+  </footer>
+</main>
+
+<a class="sp-cta shine" href="#viewing"><Fragment set:html={calendar} />内覧を予約する</a>
+
+<script>
+  // Hero slideshow: 6秒ごとに切り替え、表示中の写真はゆっくりズーム
+  {
+    const slides = [...document.querySelectorAll('.hero__slide')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (slides.length > 1 && !still) {
+      // 1枚目も最初からズームが見えるように、いったん等倍に戻してから動かす
+      const first = slides[0];
+      first.style.transition = 'none';
+      first.style.transform = 'scale(1)';
+      first.offsetWidth;
+      first.style.transition = '';
+      first.style.transform = '';
+      let i = 0;
+      setInterval(() => {
+        slides[i].classList.remove('is-active');
+        i = (i + 1) % slides.length;
+        slides[i].classList.add('is-active');
+      }, 6000);
+    }
+  }
+
+  // スクロールで画面に入ったら、下からふわっと出す
+  if (document.documentElement.classList.contains('anim') && 'IntersectionObserver' in window) {
+    const main = document.querySelector('main')!;
+    // 文字：見出し・本文・リストなど（TOP・FAQの答え・フッターは除く）
+    const textSel = 'h2, h3, p, address, summary, legend, .space__list li, .plan ul li';
+    const texts = [...main.querySelectorAll<HTMLElement>(textSel)].filter((el) =>
+      !el.closest('.hero, .footer, details > :not(summary)') && !el.classList.contains('viewing__note') && !el.parentElement?.closest(textSel)
+    );
+    // 写真：GALLERYとTABLEだけ
+    const gallery = [...main.querySelectorAll<HTMLElement>('.gallery__grid img')];
+    const tableList = main.querySelector<HTMLElement>('.table__list');
+    const tableImgs = [...main.querySelectorAll<HTMLElement>('.table__list img')];
+    texts.forEach((el) => el.classList.add('rv'));
+    [...gallery, ...tableImgs].forEach((el) => el.classList.add('rv', 'rv--photo'));
+    const order = new Map<Element, number>();
+    [...texts, ...gallery].forEach((el, i) => order.set(el, i));
+
+    const show = (el: HTMLElement, delay: number) => {
+      el.style.transitionDelay = `${delay}ms`;
+      el.classList.add('is-in');
+    };
+    const io = new IntersectionObserver((entries) => {
+      // 同時に入ってきたものは、ページ内の順番に少しずつ遅らせて出す
+      const shown = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement)
+        .sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0));
+      let t = 0, p = 0;
+      shown.forEach((el) => {
+        show(el, el.classList.contains('rv--photo') ? p++ * 160 : t++ * 70);
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+    [...texts, ...gallery].forEach((el) => io.observe(el));
+
+    // TABLE：一覧が画面に入ったら、見えている写真を 9:00 → 12:30 → 15:00 → 19:00 の順に出す
+    if (tableList) {
+      const tableIo = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        tableIo.disconnect();
+        const bottom = innerHeight;
+        let n = 0;
+        tableImgs.forEach((img) => {
+          if (img.getBoundingClientRect().top < bottom) show(img, n++ * 260);
+          else io.observe(img); // スマホなどで下にある写真は、届いたときに出す
+        });
+      }, { rootMargin: '0px 0px -12% 0px' });
+      tableIo.observe(tableList);
+    }
+  }
+
+  // スマホのメニュー開閉
+  const btn = document.querySelector<HTMLButtonElement>('.sp-bar__btn');
+  const menu = document.getElementById('sp-menu');
+  if (btn && menu) {
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    };
+    btn.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+
+  // 内覧の日時を選ぶ（デモ）
+  const slots = document.querySelectorAll<HTMLButtonElement>('.slot');
+  const note = document.querySelector('.viewing__note');
+  slots.forEach((s) => s.addEventListener('click', () => {
+    slots.forEach((o) => o.setAttribute('aria-pressed', String(o === s)));
+  }));
+  document.querySelector('[data-submit]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const picked = document.querySelector('.slot[aria-pressed="true"]');
+    if (note) note.textContent = picked ? `${picked.textContent} で内覧を受け付けました（デモのため実際には送信されません）。` : '日時を選んでください。';
+  });
+</script>
+</body>
+</html>
